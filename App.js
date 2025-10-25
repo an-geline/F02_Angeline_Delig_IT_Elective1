@@ -1,21 +1,38 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import ChatScreen from './ChatScreen';
-import Comment from './Comment';
+//app.js
+
+// App.js
+import React from "react";
+import { StyleSheet } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import ChatScreen from "./ChatScreen";
+import CommentScreen from "./CommentScreen"; // renamed from Comment to CommentScreen for clarity
+
+const Stack = createNativeStackNavigator();
+
 export default function App() {
   return (
-    <View style={styles.container}>
-     <Comment/>
-     <ChatScreen/>
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Chat"
+        screenOptions={{
+          headerStyle: { backgroundColor: "#0084ff" },
+          headerTintColor: "#fff",
+          headerTitleStyle: { fontWeight: "bold" },
+        }}
+      >
+        <Stack.Screen
+          name="Chat"
+          component={ChatScreen}
+          options={{ title: "Chats" }}
+        />
+        <Stack.Screen
+          name="Comments"
+          component={CommentScreen}
+          options={{ title: "Comments" }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
